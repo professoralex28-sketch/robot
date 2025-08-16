@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Говорящий Робот</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: #121212;
+      color: #e0e0e0;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 {
+      color: #4fc3f7;
+      text-shadow: 0 0 8px rgba(79, 195, 247, 0.5);
+    }
+    .button {
+      font-size: 18px;
+      padding: 14px 20px;
+      margin: 10px;
+      width: 240px;
+      background: #4fc3f7;
+      color: black;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .button:hover {
+      background: #03a9f4;
+      transform: scale(1.03);
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔊 Робот Говорит</h1>
+
+    <!-- Кнопки для твоих аудиофайлов -->
+    <button onclick="alert('Текущая папка: ' + window.location.href)">Где я?</button>
+    <button class="button" onclick="play('karanjashi')">karanjashi</button>
+    <button class="button" onclick="play('kazhdyj_velikiy')">kazhdyj_velikiy</button>
+    <button class="button" onclick="play('neboyatsya')">neboyatsya</button>
+    <button class="button" onclick="play('priveetstvuyem')">priveetstvuyem</button>
+    <button class="button" onclick="play('privet_ucheniki')">privet_ucheniki</button>
+    <button class="button" onclick="play('shapka')">shapka</button>
+    <button class="button" onclick="play('uchenba_okonchena')">uchenba_okonchena</button>
+    <button class="button" onclick="play('v_etoy_shkole')">v_etoy_shkole</button>
+    <button class="button" onclick="play('vozmi_za_ruku')">vozmi_za_ruku</button>
+    <button class="button" onclick="play('zaryadka')">zaryadka</button>
+  </div>
+
+  <div class="footer">
+    Управление роботом • Нажми кнопку — звучит твой голос
+  </div>
+
+  <script>
+    // Загружаем все аудиофайлы
+    const sounds = {
+      karanjashi: new Audio('karanjashi.mp3'),
+      kazhdyj_velikiy: new Audio('kazhdyj_velikiy.mp3'),
+      neboyatsya: new Audio('neboyatsya.mp3'),
+      priveetstvuyem: new Audio('priveetstvuyem.mp3'),
+      privet_ucheniki: new Audio('privet_ucheniki.mp3'),
+      shapka: new Audio('shapka.mp3'),
+      uchenba_okonchena: new Audio('uchenba_okonchena.mp3'),
+      v_etoy_shkole: new Audio('v_etoy_shkole.mp3'),
+      vozmi_za_ruku: new Audio('vozmi_za_ruku.mp3'),
+      zaryadka: new Audio('zaryadka.mp3')
+    };
+
+    // Функция для воспроизведения
+    function play(key) {
+      const sound = sounds[key];
+      if (sound) {
+        sound.currentTime = 0;  // Начинаем с начала
+        sound.play().catch(e => {
+          console.error("Ошибка воспроизведения:", e);
+          alert("Не удалось воспроизвести: " + key);
+        });
+      } else {
+        console.warn("Файл не найден:", key);
+      }
+    }
+  </script>
+</body>
+</html>
